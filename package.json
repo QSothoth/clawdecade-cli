@@ -1,0 +1,45 @@
+{
+  "name": "clawdecade",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI and CI checker for AI search crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot, GPTBot, Google-Extended), Cloudflare Content-Signal, and llms.txt.",
+  "type": "module",
+  "bin": {
+    "clawdecade": "./bin/clawdecade.mjs"
+  },
+  "files": [
+    "bin/",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/cli.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QSothoth/clawdecade-cli.git"
+  },
+  "homepage": "https://clawdecade.com/",
+  "bugs": {
+    "url": "https://clawdecade.com/about/"
+  },
+  "keywords": [
+    "robots.txt",
+    "llms.txt",
+    "ai-crawlers",
+    "oai-searchbot",
+    "gptbot",
+    "claude-searchbot",
+    "claudebot",
+    "perplexitybot",
+    "google-extended",
+    "content-signal",
+    "seo",
+    "ai-search"
+  ],
+  "author": "Clawdecade <ops@clawdecade.com> (https://clawdecade.com/)",
+  "license": "MIT"
+}

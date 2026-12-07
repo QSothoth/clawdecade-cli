@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>clawdecade CLI &amp; GitHub Action — AI Crawler, Content-Signal &amp; llms.txt Checker</title>
+  <meta name="description" content="Open-source zero-dependency CLI and GitHub Action for Clawdecade: audit robots.txt AI search vs. training crawlers, Cloudflare Content-Signal, and /llms.txt.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "clawdecade-cli",
+    "codeRepository": "https://github.com/QSothoth/clawdecade-cli",
+    "programmingLanguage": "JavaScript",
+    "runtimePlatform": "Node.js >= 18",
+    "license": "https://opensource.org/licenses/MIT",
+    "targetProduct": {
+      "@type": "SoftwareApplication",
+      "name": "Clawdecade AI Crawler & Search Checker",
+      "url": "https://clawdecade.com/",
+      "applicationCategory": "DeveloperApplication"
+    },
+    "author": {
+      "@type": "Organization",
+      "@id": "https://clawdecade.com/#organization",
+      "name": "Clawdecade",
+      "url": "https://clawdecade.com/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #fbfbfa;
+      --surface: #ffffff;
+      --border: #e4e4e0;
+      --ink: #18191b;
+      --muted: #57595e;
+      --accent: #18191b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    main { max-width: 820px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
+    h2 { font-size: 1.25rem; margin: 2.25rem 0 0.75rem; }
+    p, li { color: var(--muted); }
+    a { color: var(--ink); text-underline-offset: 3px; }
+    pre {
+      background: #141517;
+      color: #f3f4f6;
+      padding: 1rem 1.15rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+    .card h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+    .card p { margin: 0; font-size: 0.9rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0; }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+    .btn--primary { background: var(--ink); color: #ffffff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>clawdecade CLI &amp; GitHub Action</h1>
+    <p>
+      Zero-dependency Node.js CLI and GitHub Action for <a href="https://clawdecade.com/"><strong>Clawdecade</strong></a>:
+      run live 6-check HTTPS readiness audits for AI search citation crawlers (<code>OAI-SearchBot</code>,
+      <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>Googlebot</code>, <code>Bingbot</code>) versus
+      model training tokens (<code>GPTBot</code>, <code>ClaudeBot</code>, <code>Google-Extended</code>,
+      <code>Applebot-Extended</code>, <code>__usage_ai-training</code>), Cloudflare <code>Content-Signal</code> directives,
+      and root <code>/llms.txt</code> files.
+    </p>
+
+    <div class="btns">
+      <a class="btn btn--primary" href="https://clawdecade.com/">Open Live Web Auditor</a>
+      <a class="btn" href="https://clawdecade.com/tools/ai-robots-txt-generator/">Free AI robots.txt Generator</a>
+      <a class="btn" href="https://clawdecade.com/benchmarks/ai-crawler-llms-txt-adoption/">2026 50-Site Benchmark</a>
+      <a class="btn" href="https://github.com/QSothoth/clawdecade-cli">GitHub Repository</a>
+    </div>
+
+    <h2>Quick Start</h2>
+    <pre><code># Run a live 6-check HTTP audit against any public domain
+npx clawdecade https://example.com
+
+# Bypass cache and fail CI on warnings or failures
+npx clawdecade audit https://example.com --fresh --strict
+
+# Query the RFC 9309 &amp; AI crawler knowledge base
+npx clawdecade search "__usage_ai-training"</code></pre>
+
+    <h2>GitHub Action for Deployment Checks</h2>
+    <pre><code>- name: Check AI search &amp; crawler eligibility
+  uses: QSothoth/clawdecade-cli@v1
+  with:
+    url: "https://example.com"
+    fresh: "true"
+    strict: "false"</code></pre>
+
+    <h2>Documentation &amp; Primary Reference Hubs</h2>
+    <div class="grid">
+      <article class="card">
+        <h3><a href="https://clawdecade.com/tools/ai-robots-txt-generator/">AI robots.txt Generator</a></h3>
+        <p>Export RFC 9309 search-allow and training-block rules for plain robots.txt, Next.js, Shopify, WordPress, and Nginx.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://clawdecade.com/benchmarks/ai-crawler-llms-txt-adoption/">50-Site Empirical Benchmark</a></h3>
+        <p>Live HTTP dataset across 50 AI labs, cloud platforms, developer docs, B2B SaaS, and news publishers.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://clawdecade.com/guides/usage-ai-training-robots-txt/">__usage_ai-training Guide</a></h3>
+        <p>October 2026 IETF shared training token rules, wildcard exclusion, and 2027 Google and Microsoft Bing timelines.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://clawdecade.com/crawlers/">22 Verified Crawler Tokens</a></h3>
+        <p>Vendor-published User-Agent strings, CIDR IP JSON manifests, and reverse DNS verification patterns.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://clawdecade.com/guides/">16 Stack &amp; CDN Playbooks</a></h3>
+        <p>Next.js, Astro, SvelteKit, Nuxt, Hugo, WordPress, Shopify, Ghost, Django, Laravel, Rails, Cloudflare, CloudFront, Fastly, Nginx, and Caddy.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://clawdecade.com/compare/ai-visibility-tools/">Visibility Tools TCO Matrix</a></h3>
+        <p>Verified USD pricing, seat caps, and prompt math across 8 AI search visibility tracking platforms.</p>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

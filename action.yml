@@ -1,0 +1,34 @@
+name: "Clawdecade AI Crawler & llms.txt Readiness Check"
+description: "Audit a live URL for AI search crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot vs GPTBot), Content-Signal, and llms.txt."
+author: "Clawdecade"
+branding:
+  icon: "shield"
+  color: "gray-dark"
+
+inputs:
+  url:
+    description: "Public HTTPS URL to audit (e.g. https://example.com)"
+    required: true
+  strict:
+    description: "Fail the workflow on warnings as well as failures ('true' or 'false')"
+    required: false
+    default: "false"
+  fresh:
+    description: "Bypass the 10-minute audit cache ('true' or 'false')"
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run Clawdecade AI Crawler Audit
+      shell: bash
+      env:
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_FRESH: ${{ inputs.fresh }}
+      run: |
+        ARGS=("audit" "$INPUT_URL")
+        if [ "$INPUT_FRESH" = "true" ]; then ARGS+=("--fresh"); fi
+        if [ "$INPUT_STRICT" = "true" ]; then ARGS+=("--strict"); fi
+        node "${{ github.action_path }}/bin/clawdecade.mjs" "${ARGS[@]}"

@@ -2,6 +2,12 @@
 
 Zero-dependency command-line client and CI/CD GitHub Action for [**Clawdecade**](https://clawdecade.com/) — the live HTTP auditor for AI search crawlers (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Googlebot`, `Bingbot`, `Applebot`), foundation model training opt-outs (`GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`, `__usage_ai-training`), Cloudflare `Content-Signal` directives, Google AI Overviews snippet controls, static HTML readability, and `/llms.txt` validation.
 
+## Check a page before you edit
+
+[Search Console query gap checker](https://qsothoth.github.io/clawdecade-cli/query-check.html) · [Source](./docs/query-check.html)
+
+Compare an exact-page Queries export with visible text, then review missing topics by impressions and position. The one-file checker runs locally without a Google connection, analytics or an AI service. For offline use, save `docs/query-check.html` and open it in a browser. Only use data you are permitted to process. Treat the downloaded shortlist as private.
+
 ## Quick Start (Node.js 18+, Git)
 
 ```bash

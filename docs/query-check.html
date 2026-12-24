@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Search Console query gap checker for one page | Clawdecade</title>
+<meta name="description" content="Compare one page with its Google Search Console queries. Check impressions, position, exact wording and missing terms in your browser. No account connection.">
+<link rel="canonical" href="https://qsothoth.github.io/clawdecade-cli/query-check.html">
+<style>
+:root{--bg:#f7f8f3;--ink:#102f2c;--muted:#48625f;--line:#d5dfd9;--green:#00614f;--mint:#dff3e9;--gold:#ffedbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:0 4% 3rem}
+nav,.bar,.filters,footer{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem 1.2rem}
+nav,footer{justify-content:space-between;font-size:.9rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+nav strong{letter-spacing:-.03em;font-size:1.05rem}nav b{color:var(--green)}
+a{color:var(--green);text-underline-offset:3px}a:hover{color:#8d4018}
+header{padding:2.5rem 0 1.2rem}
+h1,h2,h3{font-weight:630;line-height:1.13;letter-spacing:-.035em;margin:0 0 .85rem;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);max-width:21ch}
+h2{font-size:clamp(1.45rem,3vw,1.95rem)}h3{font-size:1.12rem}
+p{margin:.4rem 0 1rem;max-width:70ch}
+header p{font-size:1.12rem;max-width:65ch;color:var(--muted)}
+.kicker,small,.detail,footer{color:var(--muted);font-size:.86rem}
+.kicker{display:block;margin-bottom:.7rem;color:var(--green);letter-spacing:.095em;font-weight:700;font-size:.74rem}
+.grid,.metrics{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,details,.report{border:1px solid var(--line);background:white;border-radius:16px;padding:clamp(.9rem,2.2vw,1.45rem)}
+label{display:block;font-size:.9rem;font-weight:610}
+textarea,input,select,button{font:inherit;color:inherit;border-radius:8px;padding:.65rem .75rem;max-width:100%;background:white;border:1px solid #a4b8b1}
+textarea{font:14px/1.55 ui-monospace,monospace;display:block;width:100%;min-height:158px;resize:vertical;padding:.85rem;background:#fbfcfa;margin:.7rem 0}
+input[type=file]{display:block;width:100%;font-size:.85rem}
+input[type=number]{display:block;width:100%;margin-top:.3rem}
+button,.cta{display:inline-block;cursor:pointer;font-weight:590;text-decoration:none;border:1px solid var(--green);color:var(--green);padding:.65rem 1rem;border-radius:8px}
+button:hover,.cta:hover{background:var(--mint);color:var(--ink)}button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--green);color:white}.primary:hover{background:#084139;color:white}
+:focus-visible{outline:3px solid #bb6414;outline-offset:3px}
+.bar{margin:1rem 0}.filters{align-items:end;margin-top:1rem}
+.filters label{flex:1 1 135px;max-width:210px}
+#state{font-size:.92rem;color:#874009;margin:1rem 0}
+.metrics{grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1rem 0}
+.metric{background:#eef3ee;border-radius:10px;padding:.9rem;font-size:.88rem}.metric:first-child{background:var(--gold)}
+.metric strong{font-size:1.8rem;line-height:1.2;display:block;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:.72rem .5rem;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child,td:last-child,th:last-child{text-align:left}
+td:first-child{overflow-wrap:anywhere;width:35%}
+td small{display:block;overflow-wrap:anywhere}
+tr.short{background:#fff9e8}
+details,section{margin:1.2rem 0}
+summary{cursor:pointer;font-weight:650}
+li{margin:.65rem 0}
+aside{margin-top:1.4rem;padding:1.4rem;background:#e4efe6;border-radius:16px}
+footer{border-top:1px solid var(--line);border-bottom:0;margin-top:1.5rem}
+[hidden]{display:none!important}
+@media(max-width:740px){
+.grid{grid-template-columns:1fr}.metrics{gap:.35rem}.metric{padding:.55rem;font-size:.78rem;overflow-wrap:anywhere}.metric strong{font-size:1.45rem}
+.bar{gap:.6rem}nav{gap:.3rem}
+table,tbody,tr{display:block}thead{display:none}tr{padding:.65rem;border-bottom:1px solid var(--line)}
+td{display:inline-block;text-align:left;border:0;padding:.14rem .55rem .14rem 0}
+td:first-child,td:last-child{display:block;width:100%}td:first-child{font-weight:650}
+td[data-label]:before{content:attr(data-label);font-size:.8rem;color:var(--muted);margin-right:.3rem}
+}
+@media print{nav,.grid,.filters,header,.bar,details,aside,footer,#state{display:none}main{padding:0}tr{break-inside:avoid}.report{border:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<nav><strong>Clawdecade <b> / </b> Search tools</strong><a href="./">CLI &amp; GitHub Action</a></nav>
+<header>
+<span class="kicker">ONE PAGE　/　NO ACCOUNT CONNECTION</span>
+<h1>Search Console query gap checker</h1>
+<p>Which questions deserve a better answer? Compare a page with the terms that brought it impressions. Separate missing wording from topics you already cover.</p>
+<button id="example">Try a fictional example</button>
+</header>
+<details><summary>How to get the right Google Search Console export</summary>
+<ol>
+<li>In the <a href="https://support.google.com/webmasters/answer/7576553?hl=en">Search results performance report</a>, choose a complete period such as the last 28 finalized days. Filter to one exact page URL.</li>
+<li>Choose Queries. Enable clicks, impressions and average position. Export the query table, then open the Queries CSV from the ZIP or paste the cells with the header row.</li>
+<li>Paste the current title, headings and main text of that same page. Leave out menus, footers and unrelated links. If the page recently changed, the report may reflect earlier text.</li>
+</ol>
+<p>Use English or Chinese column headings and dot decimals. This checker reads up to 1,000 rows. Keep confidential, personal and client data out of the example.</p>
+</details>
+<div class="grid" id="inputs">
+<div class="card">
+<label for="queries"><span class="kicker">01　/　DEMAND</span>Queries for one page</label>
+<textarea id="queries" spellcheck="false" autocomplete="off" maxlength="500000" placeholder="Top queries,Clicks,Impressions,Position&#10;how to size a bike,3,125,8.2"></textarea>
+<label for="file">Or open a CSV or TSV file</label>
+<input id="file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values">
+</div>
+<div class="card">
+<label for="copy"><span class="kicker">02　/　CURRENT COPY</span>Page title and visible text</label>
+<textarea id="copy" spellcheck="false" autocomplete="off" maxlength="150000" placeholder="Paste the title, section headings and body text here. Avoid raw HTML."></textarea>
+<small>Analysis runs in this tab. This tool makes no requests with your inputs, sets no cookies and writes no browser storage. Clear the inputs after use.</small>
+</div>
+</div>
+<div class="filters">
+<label>Minimum impressions<input type="number" id="minimum" min="1" max="1000000000" value="10" step="1"></label>
+<label>Maximum position<input type="number" id="position" min="1" max="1000" value="20" step=".1"></label>
+<label>Page impressions <small>(optional)</small><input type="number" id="total" min="1" max="1000000000" placeholder="Page total" step="1"></label>
+</div>
+<div class="bar"><button class="primary" id="run">Check queries</button><button id="clear">Clear inputs</button></div>
+<div id="state" role="status"></div>
+<section class="report" id="report" hidden aria-labelledby="result">
+<span id="kind" class="kicker"></span>
+<h2 id="result" tabindex="-1">Questions to review</h2>
+<div class="metrics">
+<div class="metric"><strong id="shortlist"></strong>Review first</div>
+<div class="metric"><strong id="matches"></strong>Exact phrases</div>
+<div class="metric"><strong id="volume"></strong>Listed impressions</div>
+</div>
+<p id="coverage"></p>
+<p class="detail">Review first highlights queries within both thresholds with at least one missing content word. Quoted or operator searches are flagged separately. A missing word may have a synonym on your page.</p>
+<div class="bar">
+<label for="scope">Show</label><select id="scope"><option value="all">All queries</option><option value="review">Review first</option><option value="related">Same words, new order</option><option value="exact">Exact phrases</option><option value="low">Below cutoffs</option><option value="special">Search operators</option></select>
+<button id="save">Save shortlist (.txt)</button>
+</div>
+<table><thead><tr><th scope="col">Query</th><th scope="col">Clicks</th><th scope="col">Impressions</th><th scope="col">Position</th><th scope="col">What to check</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="bar"><button id="prev">Previous</button><span id="page" aria-live="polite"></span><button id="next">Next</button></div>
+</section>
+<details><summary>How the checker decides what to show</summary>
+<p>Punctuation and case are ignored. Exact phrases take priority after search operators. If all the main words occur separately, the tool flags a possible wording variant. It ignores common English function words in this second check. It cannot determine meaning, relevance or why a page ranks. Results are most useful for English copy.</p>
+<p>The starting thresholds are editable suggestions for a small site. An average position of 12 can hide very different results across countries and devices. Google can <a href="https://developers.google.com/search/blog/2022/10/performance-data-deep-dive">omit some queries from the table</a>. Compare like periods and look at the page total separately.</p>
+<p>Read each candidate as a reader question. Add evidence or a useful example only if the question fits your page and the answer is missing. Keep image descriptions faithful to their images. Choose one change and give it several weeks before judging clicks and completed tasks.</p>
+</details>
+<aside>
+<h2>Which kind of visibility are you measuring?</h2>
+<p>Search Console reports Google search performance. To investigate AI citations, inspect a saved answer and its linked sources. A crawl check alone cannot tell you whether an answer cited a page.</p>
+<div class="bar"><a class="cta primary" href="https://clawdecade.com/tools/ai-citation-gap-finder/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=query-review-citations">Check a saved AI answer</a><a class="cta" href="https://clawdecade.com/tools/robots-txt-ai-diff/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=query-review-access">Compare crawler rules</a></div>
+<p>Planning recurring checks? <a href="https://clawdecade.com/compare/ai-visibility-tools/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=query-review-budget#team-example">See the budget for three people tracking 100 daily prompts</a>. Some links on the comparison page may earn Clawdecade a commission.</p>
+</aside>
+<footer><span>Clawdecade · Independent tool</span><a href="https://github.com/QSothoth/clawdecade-cli/blob/main/docs/query-check.html">Inspect source on GitHub</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const common=new Set("a an the to for of on in is are do does my i with at how what which where can and or your".split(" "));
+const normalize=s=>(s.normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}\p{M}]+/gu)||[]).join(" ");
+function readTable(input){
+ const raw=input.trim();
+ if(!raw || raw.length>500000)throw Error("Paste one query table of up to 500,000 characters.");
+ const head=raw.split(/\r?\n/,1)[0];
+ const sep=head.includes("\t")?"\t":head.includes(";")?";":",";
+ const lines=[];let row=[],field="",quoted=false,ended=false;
+ for(let i=0;i<raw.length;i++){
+  const ch=raw[i];
+  if(ch==='"'){
+   if(quoted && raw[i+1]==='"'){field+='"';i++}
+   else if(quoted){quoted=false;ended=true}
+   else if(!field && !ended)quoted=true;
+   else throw Error("Check the quotation marks in the query table.");
+  }else if(!quoted&&(ch===sep||ch==="\n")){
+   row.push(field.trim());field="";ended=false;
+   if(ch==="\n"){lines.push(row);row=[]}
+  }else if(ch!=="\r"){
+   if(ended && ch.trim())throw Error("Check the delimiter after a quoted field.");
+   field+=ch;
+  }
+  if(lines.length>1001||row.length>64)throw Error("Use a single query table with up to 1,000 records.");
+ }
+ if(quoted)throw Error("Check for an unclosed quotation mark.");
+ row.push(field.trim());lines.push(row);
+ const headers=lines.shift().map(x=>x.toLowerCase());
+ const patterns=[/^(query|queries|top queries|热门查询|查询|查询词|搜索查询|搜索字词|排名靠前的查询)$/,/^(clicks|点击|点击次数)$/,/^(impressions|展示|展示次数|曝光次数)$/,/^(average position|position|排名|平均排名|平均位置)$/];
+ if(!patterns.every(rx=>headers.filter(h=>rx.test(h)).length===1)){
+   throw Error("Include a single Query, Clicks, Impressions and Position column. Export one period without comparisons.");
+ }
+ const idx=patterns.map(rx=>headers.findIndex(h=>rx.test(h)));
+ if(!lines.length||lines.length>1000)throw Error("Include 1 to 1,000 rows after the header.");
+ const num=s=>/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(s)?Number(s.replaceAll(",","")):NaN;
+ const seen=new Set();
+ return lines.map((fields,i)=>{
+  const [query,c,n,p]=idx.map(k=>fields[k]);
+  const clicks=num(c),impressions=num(n),position=num(p);
+  if(fields.length!==headers.length||!query||query.length>1000||seen.has(query)||
+     !Number.isSafeInteger(clicks)||!Number.isSafeInteger(impressions)||impressions>1e12||impressions<1||
+     clicks>impressions||!Number.isFinite(position)||position<1||/[\u0000-\u001f]/.test(query)){
+    throw Error("Check row "+(i+2)+" for missing or repeated queries, control characters, or invalid numbers.");
+  }
+  seen.add(query);
+  return {query,clicks,impressions,position};
+ });
+}
+function analyze(rows,body,min,max){
+ const text=normalize(body);
+ if(!text||body.length>150000)throw Error("Paste visible page text up to 150,000 characters.");
+ const words=new Set(text.split(" ")),padded=" "+text+" ";
+ return rows.map(r=>{
+  const phrase=normalize(r.query);
+  const tokens=[...new Set(phrase.split(" ").filter(w=>w&&!common.has(w)))];
+  const absent=tokens.filter(t=>!words.has(t));
+  let type;
+  if(!phrase||/["“”]|(?:^|\s)(?:-\S|(?:site|inurl|intitle|filetype):)/i.test(r.query))type="special";
+  else if(padded.includes(" "+phrase+" "))type="exact";
+  else if(!absent.length)type="related";
+  else if(r.impressions<min||r.position>max)type="low";
+  else type="review";
+  return {...r,type,absent};
+ }).sort((a,b)=>(b.type==="review")-(a.type==="review")||b.impressions-a.impressions||a.position-b.position);
+}
+const labels={special:"Operator or unusual query",exact:"Phrase present",related:"Main words present",low:"Outside thresholds",review:"Review first"};
+let result=[],offset=0,demo=false,ticket=0;
+const size=15;
+function render(){
+ const scope=el("scope").value;
+ const shown=result.filter(r=>scope==="all"||scope===r.type);
+ const body=el("rows");body.replaceChildren();
+ for(const r of shown.slice(offset,offset+size)){
+  const tr=document.createElement("tr");
+  if(r.type==="review")tr.className="short";
+  for(const [label,value] of [["",r.query],["Clicks",r.clicks],["Impressions",r.impressions],["Position",r.position.toFixed(1)],["",labels[r.type]]]){
+   const cell=document.createElement("td");cell.textContent=value;
+   if(label)cell.dataset.label=label;
+   tr.append(cell);
+  }
+  if(r.type==="review"){
+   const hint=document.createElement("small");
+   hint.textContent="Absent: "+r.absent.join(", ");
+   tr.lastElementChild.append(hint);
+  }
+  body.append(tr);
+ }
+ el("page").textContent=shown.length?(offset+1)+"–"+Math.min(offset+size,shown.length)+" of "+shown.length:"No matching rows";
+ el("prev").disabled=!offset;
+ el("next").disabled=offset+size>=shown.length;
+}
+function invalidate(){
+ result=[];offset=0;
+ el("report").hidden=true;el("rows").replaceChildren();el("state").textContent="";
+}
+function run(){
+ invalidate();
+ try{
+  const min=el("minimum").valueAsNumber,max=el("position").valueAsNumber,total=el("total").valueAsNumber;
+  if(!Number.isFinite(min)||!Number.isFinite(max)||["minimum","position","total"].some(id=>!el(id).validity.valid))throw Error("Check the impression and position settings.");
+  if(!el("copy").value.trim())throw Error("Paste the title and visible text of the page first.");
+  const items=analyze(readTable(el("queries").value),el("copy").value,min,max);
+  const volume=items.reduce((sum,r)=>sum+r.impressions,0);
+  const short=items.filter(r=>r.type==="review").length;
+  if(total<volume)throw Error("The page total is smaller than the query sum. Check the date and exact URL or leave the optional total blank.");
+  result=items;
+  el("kind").textContent=demo?"FICTIONAL EXAMPLE":"YOUR LOCAL REVIEW";
+  el("shortlist").textContent=short;
+  el("matches").textContent=items.filter(r=>r.type==="exact").length;
+  el("volume").textContent=volume.toLocaleString("en-US");
+  el("coverage").textContent=total?"Listed rows account for "+(volume/total*100).toFixed(1)+"% of the page total. The remaining "+(total-volume).toLocaleString("en-US")+" impressions cannot be assigned to a query from this table.":"The sum covers the imported rows only. Enter page impressions to check how much of the total they explain.";
+  el("scope").value="all";el("save").disabled=!short;el("report").hidden=false;
+  render();el("result").focus({preventScroll:true});el("report").scrollIntoView({block:"start"});
+ }catch(e){el("state").textContent=e.message}
+}
+function clear(){
+ ticket++;invalidate();demo=false;
+ for(const id of ["queries","file","copy","total"])el(id).value="";
+ el("minimum").value=10;el("position").value=20;
+ el("run").disabled=false;el("scope").value="all";el("kind").textContent="";
+ for(const id of ["shortlist","matches","volume","coverage","page"])el(id).textContent="";
+}
+el("prev").onclick=()=>{offset=Math.max(0,offset-size);render()};
+el("next").onclick=()=>{offset+=size;render()};
+el("scope").onchange=()=>{offset=0;render()};
+el("clear").onclick=clear;el("run").onclick=run;
+for(const id of ["minimum","position","total","queries","copy"]){
+ el(id).oninput=()=>{
+  if(demo&&(id==="queries"||id==="copy")){
+   el(id==="queries"?"copy":"queries").value="";
+   el("total").value="";demo=false;
+  }
+  if(id==="queries"){ticket++;el("file").value="";el("run").disabled=false}
+  invalidate();
+ };
+}
+el("file").onchange=async()=>{
+ const file=el("file").files[0];if(!file)return;
+ if(demo){el("copy").value="";el("total").value=""}
+ invalidate();demo=false;const active=++ticket;
+ el("queries").value="";el("run").disabled=true;
+ try{
+  if(file.size>1500000||!/[.](csv|tsv)$/i.test(file.name))throw Error("Choose a CSV or TSV file under 1.5 MB.");
+  const s=await file.text();if(active!==ticket)return;
+  if(s.includes("\uFFFD"))throw Error("Save the file as UTF-8 and retry.");
+  readTable(s);el("queries").value=s;el("state").textContent="Table loaded locally. Check the page text, then select Check queries.";
+ }catch(e){if(active===ticket)el("state").textContent=e.message}
+ finally{if(active===ticket)el("run").disabled=false}
+};
+el("example").onclick=()=>{
+ if(!demo&&(el("queries").value||el("copy").value||el("total").value)){
+  el("state").textContent="Clear your current inputs before trying the example.";el("state").scrollIntoView();return;
+ }
+ clear();demo=true;
+ el("queries").value=["Top queries,Clicks,Impressions,Position","bike size chart,8,108,6.2","bike frame size for short riders,1,78,11.8","bike size for kids,2,54,9.2","bike saddle position,0,40,56.4","site:example.org bike,0,18,3.4","bike fitting cost,0,3,10.3"].join("\n");
+ el("copy").value="Bike size chart. Compare frame measurements by height. For kids, choose a bike using wheel size and inseam.";
+ el("total").value=350;run();
+};
+el("save").onclick=()=>{
+ const rows=result.filter(r=>r.type==="review");
+ if(!rows.length)return;
+ const lines=[demo?"Fictional example":"Private query review","Minimum impressions "+el("minimum").value+" · Maximum average position "+el("position").value,"Check meaning and relevance before editing.",""];
+ for(const r of rows)lines.push("Query: "+r.query,"Clicks "+r.clicks+" · impressions "+r.impressions+" · position "+r.position,"Missing words: "+r.absent.join(", "),"Reader question and supporting evidence: ","");
+ const url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="query-review.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+window.addEventListener("pagehide",clear);
+</script></body></html>

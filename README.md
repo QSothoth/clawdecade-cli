@@ -55,9 +55,9 @@ jobs:
 
 - **[Live AI Crawler & Search Checker](https://clawdecade.com/)** — Test any URL in the browser with full HTTP request timings and remediation snippets.
 - **[Free AI `robots.txt` & `Content-Signal` Generator](https://clawdecade.com/tools/ai-robots-txt-generator/)** — Export RFC 9309 search-allow / training-block configs for plain `robots.txt`, Next.js `app/robots.ts`, Shopify `robots.txt.liquid`, WordPress `mu-plugin`, and Nginx.
-- **[2026 AI Crawler, `Content-Signal` & `llms.txt` 50-Site Benchmark](https://clawdecade.com/benchmarks/ai-crawler-llms-txt-adoption/)** — Empirical HTTP dataset across 50 leading AI labs, cloud platforms, developer docs, B2B SaaS, and news sites ([raw JSON](https://clawdecade.com/data/ai-crawler-benchmark.json)).
+- **[AI Crawler & `llms.txt` 500-Domain Benchmark](https://clawdecade.com/benchmarks/ai-crawler-llms-txt-adoption/)** — Empirical HTTP dataset across 500 domains in five sectors ([raw JSON](https://clawdecade.com/data/ai-crawler-benchmark-summary.json)).
 - **[`__usage_ai-training` in `robots.txt` (2027 IETF Draft Guide)](https://clawdecade.com/guides/usage-ai-training-robots-txt/)** — Wildcard isolation rules, `Google-Extended` precedence, and Microsoft Bing's February/March 2027 transition dates.
-- **[22 Verified AI & Search Crawler Tokens](https://clawdecade.com/crawlers/)** — Exact vendor-published User-Agent strings, IP CIDR JSON manifests, and rDNS patterns.
+- **[Verified AI & Search Crawler Tokens](https://clawdecade.com/crawlers/)** — Exact vendor-published User-Agent strings, IP CIDR JSON manifests, and rDNS patterns.
 - **[Technical Platform Guides (16 Stacks)](https://clawdecade.com/guides/)** — WordPress, Shopify, Next.js/Vercel, Astro, SvelteKit, Nuxt, Hugo, Ghost, Django, Laravel, Rails, Cloudflare Pages/Workers, AWS CloudFront/WAF, Fastly VCL, Nginx/Apache, and Caddy.
 - **[AI Search Visibility Tools TCO Comparison](https://clawdecade.com/compare/ai-visibility-tools/)** — Compare monthly costs, seat limits and daily prompt allowances. Plans with incomplete pricing are marked separately.
 

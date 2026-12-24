@@ -26,7 +26,7 @@ Options:
 Resources:
   Live Web Auditor:        https://clawdecade.com/
   AI robots.txt Generator: https://clawdecade.com/tools/ai-robots-txt-generator/
-  50-Site Benchmark:       https://clawdecade.com/benchmarks/ai-crawler-llms-txt-adoption/
+  500-Domain Benchmark:    https://qsothoth.github.io/ai-crawler-llms-txt-benchmark/
   Crawler Token Reference: https://clawdecade.com/crawlers/
 `;
 

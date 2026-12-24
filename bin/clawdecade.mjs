@@ -210,7 +210,14 @@ async function runTco(flags) {
     const cost = Number.isFinite(row.totalMonthlyUsd) ? `$${row.totalMonthlyUsd}/mo` : "Price unavailable";
     console.log(`  - ${row.vendorName.padEnd(30)} ${cost.padEnd(22)} ${row.plan?.name ?? ""}`);
   }
-  console.log(`\nFull interactive matrix: https://clawdecade.com/compare/ai-visibility-tools/?utm_source=github&utm_medium=referral&utm_campaign=cli-tco#tco-form\n`);
+  const matrix = new URL("https://clawdecade.com/compare/ai-visibility-tools/#tco-form");
+  for (const key of ["seats", "prompts", "billing"]) {
+    matrix.searchParams.set(key, data.query[key]);
+  }
+  matrix.searchParams.set("utm_source", "github");
+  matrix.searchParams.set("utm_medium", "referral");
+  matrix.searchParams.set("utm_campaign", "cli-tco");
+  console.log(`\nFull interactive matrix: ${matrix.href}\n`);
   return 0;
 }
 

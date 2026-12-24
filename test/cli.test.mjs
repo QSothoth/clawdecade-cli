@@ -42,6 +42,14 @@ it("prints monthly prices and missing quotes, and rejects empty vendor responses
     assert.equal(await main(args), 0);
     assert.match(lines.join("\n"), /Test +\$189\/mo +Standard/);
     assert.match(lines.join("\n"), /Custom +Price unavailable/);
+    const url = new URL(lines.join("\n").match(/Full interactive matrix: (\S+)/)[1]);
+    assert.equal(url.origin, "https://clawdecade.com");
+    assert.equal(url.pathname, "/compare/ai-visibility-tools/");
+    assert.equal(url.hash, "#tco-form");
+    assert.equal(url.searchParams.get("seats"), "3");
+    assert.equal(url.searchParams.get("prompts"), "100");
+    assert.equal(url.searchParams.get("billing"), "monthly");
+    assert.equal(url.searchParams.get("utm_campaign"), "cli-tco");
     vendors.length = 0;
     assert.equal(await main(args), 1);
   } finally {

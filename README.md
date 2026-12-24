@@ -2,25 +2,31 @@
 
 Zero-dependency command-line client and CI/CD GitHub Action for [**Clawdecade**](https://clawdecade.com/) — the live HTTP auditor for AI search crawlers (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Googlebot`, `Bingbot`, `Applebot`), foundation model training opt-outs (`GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`, `__usage_ai-training`), Cloudflare `Content-Signal` directives, Google AI Overviews snippet controls, static HTML readability, and `/llms.txt` validation.
 
-## Quick Start (Zero Install)
+## Quick Start (Node.js 18+, Git)
 
 ```bash
-# Audit any public domain over live HTTPS (6 deterministic checks + 22-crawler RFC 9309 matrix)
-npx clawdecade https://example.com
+git clone https://github.com/QSothoth/clawdecade-cli.git
+cd clawdecade-cli
+node bin/clawdecade.mjs --help
+
+# Audit any public domain over live HTTPS (6 deterministic checks + crawler access matrix)
+node bin/clawdecade.mjs https://example.com
 
 # Bypass 10-minute cache and fail CI on warnings or failures
-npx clawdecade audit https://example.com --fresh --strict
+node bin/clawdecade.mjs audit https://example.com --fresh --strict
 
 # Export agent-ready Markdown or raw JSON
-npx clawdecade audit https://example.com --markdown
-npx clawdecade audit https://example.com --json
+node bin/clawdecade.mjs audit https://example.com --markdown
+node bin/clawdecade.mjs audit https://example.com --json
 
 # Search Clawdecade's verified crawler & RFC 9309 knowledge base from your terminal
-npx clawdecade search "__usage_ai-training"
+node bin/clawdecade.mjs search "__usage_ai-training"
 
-# Calculate verified monthly USD TCO across 8 AI search visibility tools
-npx clawdecade tco --seats 3 --prompts 100 --billing annual
+# Calculate verified monthly USD TCO for AI search visibility tools
+node bin/clawdecade.mjs tco --seats 3 --prompts 100 --billing monthly
 ```
+
+For a worked example, [compare three seats and 100 daily prompts](https://clawdecade.com/compare/ai-visibility-tools/?utm_source=github&utm_medium=referral&utm_campaign=team100#team-example) or use the [free checker](https://clawdecade.com/?utm_source=github&utm_medium=referral&utm_campaign=crawler-check#audit-form). Only submit public URLs. The client sends audit requests to Clawdecade.
 
 ## GitHub Action Usage
 
@@ -53,7 +59,7 @@ jobs:
 - **[`__usage_ai-training` in `robots.txt` (2027 IETF Draft Guide)](https://clawdecade.com/guides/usage-ai-training-robots-txt/)** — Wildcard isolation rules, `Google-Extended` precedence, and Microsoft Bing's February/March 2027 transition dates.
 - **[22 Verified AI & Search Crawler Tokens](https://clawdecade.com/crawlers/)** — Exact vendor-published User-Agent strings, IP CIDR JSON manifests, and rDNS patterns.
 - **[Technical Platform Guides (16 Stacks)](https://clawdecade.com/guides/)** — WordPress, Shopify, Next.js/Vercel, Astro, SvelteKit, Nuxt, Hugo, Ghost, Django, Laravel, Rails, Cloudflare Pages/Workers, AWS CloudFront/WAF, Fastly VCL, Nginx/Apache, and Caddy.
-- **[AI Search Visibility Tools TCO Comparison](https://clawdecade.com/compare/ai-visibility-tools/)** — Verified USD pricing and seat/prompt math across Semrush, Peec AI, Profound, Otterly.AI, Ahrefs Brand Radar, SE Ranking, ZipTie.dev, and Writesonic.
+- **[AI Search Visibility Tools TCO Comparison](https://clawdecade.com/compare/ai-visibility-tools/)** — Compare monthly costs, seat limits and daily prompt allowances. Plans with incomplete pricing are marked separately.
 
 ## License
 

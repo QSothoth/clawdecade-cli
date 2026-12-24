@@ -10,10 +10,10 @@ const VERSION = "1.0.0";
 const HELP_TEXT = `clawdecade v${VERSION} - AI Crawler, Content-Signal & llms.txt Readiness CLI
 
 Usage:
-  npx clawdecade <url> [options]
-  npx clawdecade audit <url> [--fresh] [--strict] [--json | --markdown]
-  npx clawdecade search "<query>"
-  npx clawdecade tco [--seats 1] [--prompts 25] [--billing monthly|annual] [--json]
+  node bin/clawdecade.mjs <url> [options]
+  node bin/clawdecade.mjs audit <url> [--fresh] [--strict] [--json | --markdown]
+  node bin/clawdecade.mjs search "<query>"
+  node bin/clawdecade.mjs tco [--seats 1] [--prompts 25] [--billing monthly|annual] [--json]
 
 Options:
   --fresh       Bypass 10-minute server cache and run a fresh live HTTP fetch
@@ -93,7 +93,7 @@ function statusBadge(status) {
 
 async function runAudit(target, flags) {
   if (!target) {
-    console.error("Error: Missing target URL. Example: npx clawdecade https://example.com");
+    console.error("Error: Missing target URL. Example: node bin/clawdecade.mjs https://example.com");
     return 2;
   }
   const normalized = /^https?:\/\//i.test(target) ? target : `https://${target}`;
@@ -164,7 +164,7 @@ async function runAudit(target, flags) {
 
 async function runSearch(query) {
   if (!query) {
-    console.error('Error: Missing search query. Example: npx clawdecade search "__usage_ai-training"');
+    console.error('Error: Missing search query. Example: node bin/clawdecade.mjs search "__usage_ai-training"');
     return 2;
   }
   const url = new URL("/.well-known/search", DEFAULT_ORIGIN);
@@ -199,14 +199,18 @@ async function runTco(flags) {
     return 0;
   }
   const data = JSON.parse(text);
+  if (!Array.isArray(data.vendors) || !data.vendors.length) {
+    console.error("No vendor data returned. Check https://clawdecade.com/compare/ai-visibility-tools/");
+    return 1;
+  }
   console.log(
     `\nAI Search Visibility Tools TCO (seats=${data.query.seats}, daily_prompts=${data.query.prompts}, billing=${data.query.billing}):`,
   );
-  for (const row of data.results || []) {
-    const cost = row.monthlyEquivalentUsd !== null ? `$${row.monthlyEquivalentUsd}/mo` : "Not listed / Custom";
-    console.log(`  - ${row.vendorName.padEnd(30)} ${cost.padEnd(22)} (${row.planName || row.reason || ""})`);
+  for (const row of data.vendors) {
+    const cost = Number.isFinite(row.totalMonthlyUsd) ? `$${row.totalMonthlyUsd}/mo` : "Price unavailable";
+    console.log(`  - ${row.vendorName.padEnd(30)} ${cost.padEnd(22)} ${row.plan?.name ?? ""}`);
   }
-  console.log(`\nFull interactive matrix: https://clawdecade.com/compare/ai-visibility-tools/\n`);
+  console.log(`\nFull interactive matrix: https://clawdecade.com/compare/ai-visibility-tools/?utm_source=github&utm_medium=referral&utm_campaign=cli-tco#tco-form\n`);
   return 0;
 }
 

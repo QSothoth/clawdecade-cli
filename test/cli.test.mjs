@@ -25,3 +25,28 @@ describe("clawdecade CLI argument parser", () => {
     assert.equal(code, 0);
   });
 });
+
+it("prints monthly prices and missing quotes, and rejects empty vendor responses", async () => {
+  const original = { fetch: globalThis.fetch, log: console.log, error: console.error };
+  const lines = [];
+  const vendors = [
+    { vendorName: "Test", totalMonthlyUsd: 189, plan: { name: "Standard" } },
+    { vendorName: "Custom", totalMonthlyUsd: null, plan: null },
+  ];
+  try {
+    console.log = console.error = (line) => lines.push(line);
+    globalThis.fetch = async () => new Response(JSON.stringify({
+      query: { seats: 3, prompts: 100, billing: "monthly" }, vendors
+    }));
+    const args = ["tco", "--seats", "3", "--prompts", "100", "--billing", "monthly"];
+    assert.equal(await main(args), 0);
+    assert.match(lines.join("\n"), /Test +\$189\/mo +Standard/);
+    assert.match(lines.join("\n"), /Custom +Price unavailable/);
+    vendors.length = 0;
+    assert.equal(await main(args), 1);
+  } finally {
+    globalThis.fetch = original.fetch;
+    console.log = original.log;
+    console.error = original.error;
+  }
+});

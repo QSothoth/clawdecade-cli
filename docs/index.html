@@ -95,21 +95,29 @@
     </p>
 
     <div class="btns">
-      <a class="btn btn--primary" href="https://clawdecade.com/">Open Live Web Auditor</a>
+      <a class="btn btn--primary" href="https://clawdecade.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cli-docs#audit-form">Open Live Web Auditor</a>
       <a class="btn" href="https://clawdecade.com/tools/ai-robots-txt-generator/">Free AI robots.txt Generator</a>
       <a class="btn" href="https://clawdecade.com/benchmarks/ai-crawler-llms-txt-adoption/">2026 50-Site Benchmark</a>
       <a class="btn" href="https://github.com/QSothoth/clawdecade-cli">GitHub Repository</a>
     </div>
 
     <h2>Quick Start</h2>
-    <pre><code># Run a live 6-check HTTP audit against any public domain
-npx clawdecade https://example.com
+    <p>Use Git and Node.js 18 or later. No dependency installation is needed. The CLI sends audit targets to Clawdecade. Only submit public URLs.</p>
+    <pre><code>git clone https://github.com/QSothoth/clawdecade-cli.git
+cd clawdecade-cli
+node bin/clawdecade.mjs --help
+
+# Run a live 6-check HTTP audit against any public domain
+node bin/clawdecade.mjs https://example.com
 
 # Bypass cache and fail CI on warnings or failures
-npx clawdecade audit https://example.com --fresh --strict
+node bin/clawdecade.mjs audit https://example.com --fresh --strict
 
 # Query the RFC 9309 &amp; AI crawler knowledge base
-npx clawdecade search "__usage_ai-training"</code></pre>
+node bin/clawdecade.mjs search "__usage_ai-training"
+
+# Estimate monthly costs for three users tracking 100 prompts daily
+node bin/clawdecade.mjs tco --seats 3 --prompts 100 --billing monthly</code></pre>
 
     <h2>GitHub Action for Deployment Checks</h2>
     <pre><code>- name: Check AI search &amp; crawler eligibility
@@ -142,8 +150,8 @@ npx clawdecade search "__usage_ai-training"</code></pre>
         <p>Next.js, Astro, SvelteKit, Nuxt, Hugo, WordPress, Shopify, Ghost, Django, Laravel, Rails, Cloudflare, CloudFront, Fastly, Nginx, and Caddy.</p>
       </article>
       <article class="card">
-        <h3><a href="https://clawdecade.com/compare/ai-visibility-tools/">Visibility Tools TCO Matrix</a></h3>
-        <p>Verified USD pricing, seat caps, and prompt math across 8 AI search visibility tracking platforms.</p>
+        <h3><a href="https://clawdecade.com/compare/ai-visibility-tools/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cli-docs#team-example">Compare three-seat plans</a></h3>
+        <p>Compare monthly costs for 100 daily prompts, then adjust the number of seats and prompts.</p>
       </article>
     </div>
   </main>
